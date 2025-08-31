@@ -19,3 +19,32 @@ Database with docker:
 ## Run
 
 `mix phx.server`
+
+## Clean-up git and commit
+
+Remove default .git files:
+`rm -rf hello_live/.git`
+`rm -f .git/index.lock` ?
+Commit.
+
+## Explore
+
+http://localhost:4000
+
+### LiveDashboard & Mail
+http://localhost:4000/dev/mailbox
+http://localhost:4000/dev/dashboard
+
+### See all routes:
+`mix phx.routes`
+
+
+## Realtime CRUD + Validations (generator)
+
+```sh
+mix phx.gen.live Catalog Product products name:string price:decimal in_stock:boolean
+mix ecto.migrate
+mix phx.server
+```
+
+Add product routes to `hello_live/lib/hello_live_web/router.ex`
