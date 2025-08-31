@@ -20,9 +20,8 @@ defmodule HelloLiveWeb.Router do
     get("/", PageController, :home)
 
     live("/products", ProductLive.Index, :index)
-    live("/products/new", ProductLive.Index, :new)
-    live("/products/:id/edit", ProductLive.Index, :edit)
-
+    live("/products/new", ProductLive.Form, :new)
+    live("/products/:id/edit", ProductLive.Form, :edit)
     live("/products/:id", ProductLive.Show, :show)
     live("/products/:id/show/edit", ProductLive.Show, :edit)
   end
