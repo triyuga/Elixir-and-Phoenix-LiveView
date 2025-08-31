@@ -2,13 +2,11 @@ import Config
 
 # Configure your database
 config :hello_live, HelloLive.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "hello_live_dev",
-  stacktrace: true,
-  show_sensitive_data_on_connection_error: true,
-  pool_size: 10
+  url: "ecto://phoenix:phoenix@127.0.0.1:5432/hello_live_dev",
+  # force TCP (no unix socket/::1)
+  socket_options: [:inet],
+  pool_size: 10,
+  show_sensitive_data_on_connection_error: true
 
 # For development, we disable any cache and enable
 # debugging and code reloading.

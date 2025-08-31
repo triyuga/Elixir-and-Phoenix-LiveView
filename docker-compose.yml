@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    container_name: pg
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: phoenix
+      POSTGRES_PASSWORD: phoenix
+      POSTGRES_DB: hello_live_dev
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phoenix -d hello_live_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  pgdata:
